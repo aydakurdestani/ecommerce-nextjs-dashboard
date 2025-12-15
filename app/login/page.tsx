@@ -10,9 +10,9 @@ export default function LoginPage() {
         backgroundImage: "url('/bgLogin.jpg')",
       }}
     >
-      <div className="backdrop-blur-lg bg-white/20 dark:bg-black/30 p-8 rounded-2xl shadow-xl w-full max-w-sm border border-white/30">
-        <h2 className="text-2xl font-bold text-center mb-6 text-white">
-          Welcome Back 👋
+      <div className="backdrop-blur-lg bg-white/0 dark:bg-black/30 p-8 rounded-2xl shadow-xl w-full max-w-sm border border-white/30">
+        <h2 className="text-2xl font-bold text-center mb-6 text-sky-400">
+          Welcome 👋
         </h2>
 
         <LoginForm />

@@ -29,7 +29,7 @@ export default function ProductCard({ product }: ProductCardProps) {
     <>
       <div
         onClick={handleClick}
-        className="border rounded-lg p-4 shadow-sm hover:shadow-md transition bg-white dark:bg-gray-800"
+        className="rounded-lg p-4 shadow-md hover:shadow-md transition bg-white dark:bg-gray-800"
       >
         <div className="relative w-full h-40 mb-3">
           <Image

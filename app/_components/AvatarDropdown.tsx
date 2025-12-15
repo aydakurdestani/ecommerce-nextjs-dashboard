@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useUserStore } from "@/app/_store/userStore";
-import { User } from "lucide-react";
+import { Settings } from "lucide-react";
 import Link from "next/link";
 import img2 from "@/public/img2.jpg";
 import Image from "next/image";
@@ -33,7 +33,7 @@ export default function AvatarDropdown() {
           </>
         ) : (
           <>
-            <User size={22} className="text-gray-700 dark:text-gray-200" />
+            <Settings size={22} className="text-gray-700 dark:text-gray-200" />
           </>
         )}
       </button>

@@ -64,7 +64,7 @@ export default function LoginForm() {
         type="submit"
         className="
       w-full p-3 rounded-lg font-semibold
-      bg-blue-600 hover:bg-blue-700 text-white
+      bg-sky-300 hover:bg-blue-500/50 hover:text-white text-blue-500
     "
       >
         Login
