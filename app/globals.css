@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+html.light {
+  --bg: #ffffff;
+  --text: #000000;
+}
+
+html.dark {
+  --bg: #111111;
+  --text: #ffffff;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: all 0.3s ease;
+}
