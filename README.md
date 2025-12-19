@@ -30,3 +30,5 @@ A modern and minimla E-commerce dashboard built with next.js,typescript, tailwin
 2 run -> npm run dev -> open the localHost
 
 ## Live Demo
+
+vercel url : https://ecommerce-nextjs-dashboard.vercel.app/
