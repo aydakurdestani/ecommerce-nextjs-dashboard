@@ -49,7 +49,7 @@ export default function ProductDetailsPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
         {/* LEFT-Side -> INFO */}
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+          <h1 className="text-3xl font-bold  dark:text-white">
             {product.title}
           </h1>
 
@@ -137,7 +137,7 @@ export default function ProductDetailsPage() {
               key={i}
               className="p-4 border rounded-lg bg-gray-50 dark:bg-gray-800"
             >
-              <p className="font-semibold">
+              <p className="font-semibold text-gray-600 dark:text-gray-300">
                 {review.reviewerName} ⭐ {review.rating}
               </p>
               <p className="text-sm text-gray-600 dark:text-gray-300">

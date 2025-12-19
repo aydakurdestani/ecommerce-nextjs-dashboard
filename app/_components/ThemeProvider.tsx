@@ -8,11 +8,20 @@ export default function ThemeProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const { theme } = useThemeStore();
+  const { theme, setTheme } = useThemeStore();
 
+  // 🔹 load theme from localStorage on first mount
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme") as "light" | "dark" | null;
+
+    if (savedTheme) {
+      setTheme(savedTheme);
+    }
+  }, [setTheme]);
+
+  // 🔹 apply theme class to <html>
   useEffect(() => {
     document.documentElement.classList.remove("light", "dark");
-
     document.documentElement.classList.add(theme);
   }, [theme]);
 

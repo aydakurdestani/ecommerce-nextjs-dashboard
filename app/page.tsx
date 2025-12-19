@@ -1,5 +1,5 @@
 import ProductList from "@/app/_components/ProductList";
-import Navbar from "./_components/Navbar";
+import Navbar from "@/app/_components/Navbar";
 
 export default function Home() {
   return (

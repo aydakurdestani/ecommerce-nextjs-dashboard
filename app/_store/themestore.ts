@@ -1,14 +1,26 @@
 import { create } from "zustand";
 
-interface ThemeState {
-  theme: string;
+type Theme = "light" | "dark";
+
+interface ThemeStore {
+  theme: Theme;
   toggleTheme: () => void;
+  setTheme: (theme: Theme) => void;
 }
 
-export const useThemeStore = create<ThemeState>((set) => ({
-  theme: "light",
+export const useThemeStore = create<ThemeStore>((set) => ({
+  theme: "light", // default
+
   toggleTheme: () =>
-    set((state) => ({
-      theme: state.theme === "light" ? "dark" : "light",
-    })),
+    set((state) => {
+      const newTheme = state.theme === "light" ? "dark" : "light";
+      localStorage.setItem("theme", newTheme);
+      return { theme: newTheme };
+    }),
+
+  setTheme: (theme) =>
+    set(() => {
+      localStorage.setItem("theme", theme);
+      return { theme };
+    }),
 }));

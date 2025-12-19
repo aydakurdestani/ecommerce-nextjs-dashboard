@@ -6,10 +6,12 @@ import { Settings } from "lucide-react";
 import Link from "next/link";
 import img2 from "@/public/img2.jpg";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 export default function AvatarDropdown() {
   const [open, setOpen] = useState(false);
   const { user, logout } = useUserStore();
+  const router = useRouter();
 
   return (
     <div className="relative">
@@ -50,6 +52,7 @@ export default function AvatarDropdown() {
               <button
                 onClick={() => {
                   logout();
+                  router.push("/");
                   setOpen(false);
                 }}
                 className="w-full text-left px-3 py-2 rounded-md 
