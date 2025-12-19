@@ -17,6 +17,8 @@ A modern and minimla E-commerce dashboard built with next.js,typescript, tailwin
 - Product Detail page
 - Dark/Light Mode(saved in localstorage)
 - Authentication(saved in localstorage)
+- Contact Us page
+- About Us page
 
 ## Getting Started
 

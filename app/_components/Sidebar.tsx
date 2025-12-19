@@ -25,10 +25,10 @@ export default function Sidebar() {
     fetchCategories();
   }, [fetchCategories]);
 
-  // اگر کاربر در صفحه محصولات است، زیرمنو باز باشد
+  // openning the productsCategory
   useEffect(() => {
     if (pathname?.startsWith("/product")) {
-      setOpenProducts(true);
+      Promise.resolve().then(() => setOpenProducts(true));
     }
   }, [pathname]);
 
@@ -79,23 +79,38 @@ export default function Sidebar() {
             />
           </button>
 
-          {/* زیرمنو با انیمیشن باز شدن */}
+          {/* products categories */}
           <div
             className={`ml-4 mt-1 flex flex-col gap-1 overflow-hidden transition-[max-height] duration-300 ${
               openProducts ? "max-h-96" : "max-h-0"
             }`}
           >
-            {categories.map((category) => (
+            {/* ALL PRODUCTS */}
+            <Link
+              href="/product"
+              className={`px-4 py-1 text-sm rounded-md
+      hover:bg-blue-50 dark:hover:bg-gray-800
+      ${
+        pathname === "/product"
+          ? "bg-blue-100 dark:bg-gray-700 text-gray-900 dark:text-white"
+          : "text-gray-600 dark:text-gray-300"
+      }`}
+            >
+              All Products
+            </Link>
+
+            {/* CATEGORIES */}
+            {categories.map((category: any) => (
               <Link
                 key={category.slug}
                 href={`/product/category/${category.slug}`} // nested route
                 className={`px-4 py-1 text-sm rounded-md
-                  hover:bg-blue-50 dark:hover:bg-gray-800
-                  ${
-                    pathname === `/product/category/${category.slug}`
-                      ? "bg-blue-100 dark:bg-gray-700 text-gray-900 dark:text-white"
-                      : "text-gray-600 dark:text-gray-300"
-                  }`}
+        hover:bg-blue-50 dark:hover:bg-gray-800
+        ${
+          pathname === `/product/category/${category.slug}`
+            ? "bg-blue-100 dark:bg-gray-700 text-gray-900 dark:text-white"
+            : "text-gray-600 dark:text-gray-300"
+        }`}
               >
                 {category.name}
               </Link>
